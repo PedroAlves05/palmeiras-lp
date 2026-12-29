@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Palmeiras Pool Care</title>
+<!-- Preview: remove noindex when the real page goes live -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (from the current Palmeiras site) ---------- */
+:root{
+  --petrol:#073d4b;      /* headings, dark sections, text on mint */
+  --petrol-dp:#052e39;   /* footer */
+  --mint:#65e0cd;        /* action colour: buttons and markers */
+  --mint-dp:#4fd0bc;     /* button hover */
+  --green:#187565;       /* links and small accents on white */
+  --foam:#eefbf8;        /* light section background */
+  --text:#3d5a62;        /* body text */
+  --line:#cfe3e2;        /* borders */
+  --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-5:48px; --s-6:64px; --s-7:80px;
+  --sec-y:56px; --pad-x:20px; --maxw:1200px; --radius:8px;
+}
+@media (min-width:768px){ :root{ --sec-y:80px; --pad-x:32px; } }
+@media (min-width:1025px){ :root{ --sec-y:112px; --pad-x:40px; } }
+
+/* ---------- Base ---------- */
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:96px; }
+body{ margin:0; font-family:'Outfit',sans-serif; font-size:17px; line-height:1.6; color:var(--text); background:#fff; }
+h1,h2,h3,p,ul,ol,dl,dd,figure{ margin:0; padding:0; }
+ul,ol{ list-style:none; }
+img{ display:block; max-width:100%; }
+h1,h2,h3{ color:var(--petrol); font-weight:500; line-height:1.15; letter-spacing:-.02em; text-wrap:balance; }
+h1{ font-size:clamp(2.25rem,4.4vw,3.375rem); line-height:1.08; }
+h2{ font-size:clamp(1.75rem,3.2vw,2.5rem); }
+h3{ font-size:1.375rem; letter-spacing:-.01em; }
+a{ color:var(--green); }
+:focus-visible{ outline:3px solid var(--green); outline-offset:3px; }
+.escuro :focus-visible{ outline-color:var(--mint); }
+.container{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad-x); }
+section{ padding-block:var(--sec-y); }
+.lede{ font-size:1.125rem; max-width:56ch; }
+.secao-titulo{ display:flex; flex-direction:column; gap:var(--s-2); margin-bottom:var(--s-5); max-width:720px; }
+.espuma{ background:var(--foam); }
+.escuro{ background:var(--petrol); color:#cfe6e6; }
+.escuro h1,.escuro h2,.escuro h3{ color:#fff; }
+.nota{ font-size:.9375rem; }
+
+/* ---------- Buttons ---------- */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 24px; border-radius:var(--radius); border:1px solid transparent; font:500 1rem/1.2 'Outfit',sans-serif; text-decoration:none; text-align:center; cursor:pointer; transition:background-color .2s; }
+.btn svg{ width:20px; height:20px; flex:none; }
+.btn-principal{ background:var(--mint); color:var(--petrol); }
+.btn-principal:hover{ background:var(--mint-dp); }
+.btn-contorno{ border-color:var(--line); color:var(--petrol); background:#fff; }
+.btn-contorno:hover{ background:var(--foam); }
+.escuro .btn-contorno{ background:transparent; color:#fff; border-color:rgba(255,255,255,.5); }
+.escuro .btn-contorno:hover{ background:rgba(255,255,255,.12); }
+.botoes{ display:flex; flex-wrap:wrap; gap:var(--s-2); }
+
+/* ---------- Drop bullet (from the logo) ---------- */
+.lista{ display:flex; flex-direction:column; gap:12px; }
+.lista li{ display:flex; gap:12px; align-items:flex-start; }
+.gota{ width:14px; height:18px; flex:none; margin-top:4px; fill:var(--mint-dp); }
+
+/* ---------- Header ---------- */
+.cabecalho{ position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line); }
+.cabecalho .container{ display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); padding-block:12px; }
+.logo img{ width:138px; height:auto; }
+.menu{ display:none; gap:var(--s-4); }
+.menu a{ color:var(--petrol); text-decoration:none; font-size:1rem; }
+.menu a:hover{ text-decoration:underline; text-underline-offset:6px; }
+.cabecalho-acoes{ display:flex; gap:12px; }
+.cabecalho .btn{ min-height:46px; padding:10px 18px; }
+.cabecalho .btn-principal{ display:none; }
+@media (min-width:768px){ .logo img{ width:164px; } .cabecalho .btn-principal{ display:inline-flex; } }
+@media (min-width:1025px){ .menu{ display:flex; } }
+
+/* ---------- Form ---------- */
+.form-orcamento{ background:#fff; color:var(--text); border-radius:12px; padding:var(--s-3); display:flex; flex-direction:column; gap:var(--s-2); }
+.escuro .form-orcamento h2,.escuro .form-orcamento h3,.form-orcamento h2{ color:var(--petrol); font-size:1.625rem; }
+.escuro .form-orcamento :focus-visible{ outline-color:var(--green); }
+.campo{ display:flex; flex-direction:column; gap:6px; flex:1 1 100%; min-width:0; }
+.campo label{ color:var(--petrol); font-weight:500; font-size:.9375rem; }
+.campo label span{ font-weight:400; color:var(--text); }
+.campo input,.campo select,.campo textarea{ width:100%; min-height:50px; padding:12px 14px; border:1px solid #9dbdbd; border-radius:var(--radius); font:400 1rem/1.4 'Outfit',sans-serif; color:var(--petrol); background:#fff; }
+.campos-linha{ display:flex; flex-wrap:wrap; gap:var(--s-2); }
+@media (min-width:768px){ .form-orcamento{ padding:var(--s-4); } .campos-linha .campo{ flex:1 1 calc(50% - 8px); } }
+
+/* ---------- Steps ---------- */
+.etapas{ display:flex; flex-direction:column; gap:var(--s-4); }
+.etapa{ flex:1 1 0; display:flex; flex-direction:column; gap:12px; border-top:2px solid var(--mint); padding-top:var(--s-3); }
+.etapa-numero{ font-size:2rem; line-height:1; color:var(--green); font-weight:500; }
+@media (min-width:768px){ .etapas{ flex-direction:row; } }
+
+/* ---------- FAQ ---------- */
+.faq .container{ max-width:880px; }
+.faq details{ border-bottom:1px solid var(--line); }
+.faq summary{ padding:20px 0; color:var(--petrol); font-weight:500; font-size:1.125rem; cursor:pointer; display:flex; justify-content:space-between; gap:var(--s-3); list-style:none; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary svg{ width:20px; height:20px; flex:none; margin-top:4px; transition:transform .2s; }
+.faq details[open] summary svg{ transform:rotate(180deg); }
+.faq details p{ padding-bottom:var(--s-3); max-width:66ch; }
+
+/* ---------- Footer + mobile bar ---------- */
+.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-4) 104px; font-size:.9375rem; }
+.rodape .container{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-4); }
+.rodape a{ color:#fff; }
+.barra-mobile{ position:fixed; inset:auto 0 0 0; z-index:20; display:flex; gap:10px; padding:10px 16px; background:#fff; border-top:1px solid var(--line); }
+.barra-mobile .btn{ flex:1; min-height:50px; padding:10px 8px; }
+@media (min-width:768px){ .rodape{ padding-bottom:var(--s-4); } .barra-mobile{ display:none; } }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
+
+/* ---------- Placeholders (remove once real content is in) ---------- */
+.slot{ background:#c9e2df; border:1px dashed var(--green); border-radius:12px; min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:var(--s-3); text-align:center; color:var(--petrol); }
+.slot svg{ width:36px; height:36px; }
+.slot span{ max-width:32ch; font-size:.9375rem; line-height:1.45; }
+.pendente{ background:#ffe9a8; color:#4a3700; border-radius:4px; padding:1px 6px; }
+
+/* ---------- Hero ---------- */
+.hero{ padding-block:var(--s-5); }
+.hero-linha{ display:flex; flex-direction:column; gap:var(--s-4); }
+.hero-texto{ display:flex; flex-direction:column; gap:var(--s-3); }
+.hero .slot{ min-height:260px; }
+@media (min-width:768px){ .hero{ padding-block:var(--s-6); } .hero .slot{ min-height:360px; } }
+@media (min-width:1025px){ .hero-linha{ flex-direction:row; align-items:stretch; gap:var(--s-6); } .hero-texto{ flex:1; justify-content:center; padding-block:var(--s-3); } .hero .slot{ flex:0 0 46%; min-height:460px; } }
+
+/* ---------- Facts strip ---------- */
+.fatos{ padding-block:var(--s-3); border-bottom:1px solid var(--line); }
+.fatos ul{ display:flex; flex-direction:column; gap:var(--s-1); }
+.fatos strong{ color:var(--petrol); font-weight:500; }
+@media (min-width:768px){ .fatos ul{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:var(--s-1) var(--s-6); } }
+
+/* ---------- Google reviews ---------- */
+.avaliacoes{ display:flex; flex-direction:column; gap:var(--s-3); }
+.avaliacao{ flex:1 1 0; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
+.avaliacao .estrelas + p{ flex:1; }
+@media (min-width:768px){ .avaliacoes{ flex-direction:row; } }
+
+/* ---------- Service area (centred) ---------- */
+.area .container{ display:flex; flex-direction:column; align-items:center; gap:var(--s-5); }
+.area .secao-titulo{ align-items:center; text-align:center; margin-bottom:0; }
+.mapa{ width:100%; max-width:960px; height:360px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#c9e2df; }
+.mapa iframe{ display:block; width:100%; height:100%; border:0; }
+.regioes{ width:100%; max-width:960px; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-4); text-align:center; }
+.regiao{ flex:1 1 100%; }
+.regiao h3{ font-size:1.125rem; margin-bottom:4px; }
+@media (min-width:768px){ .mapa{ height:460px; } .regiao{ flex:1 1 calc(50% - 16px); } }
+
+/* ---------- Final form ---------- */
+.pedido-linha{ display:flex; flex-direction:column; gap:var(--s-5); }
+.pedido-texto{ display:flex; flex-direction:column; gap:var(--s-3); align-items:flex-start; }
+@media (min-width:1025px){ .pedido-linha{ flex-direction:row; align-items:center; gap:var(--s-7); } .pedido-texto{ flex:1; } .pedido .form-orcamento{ flex:0 0 500px; } }
+.pedido .form-orcamento{ gap:20px; padding:var(--s-4) var(--s-3); }
+.pedido .form-orcamento h2{ font-size:1.5rem; }
+.pedido .campos-linha{ gap:20px 14px; }
+.pedido .campo{ gap:6px; }
+.pedido .campo input,.pedido .campo select{ min-height:50px; padding:12px; }
+.pedido .campo textarea{ min-height:112px; padding:12px; resize:vertical; }
+.pedido .form-orcamento .btn{ min-height:54px; }
+.estrelas{ display:flex; gap:2px; }
+.estrelas svg{ width:20px; height:20px; fill:#f5b400; }
+.avaliacao strong{ color:var(--petrol); font-weight:500; }
+
+/* ---------- Hero buttons: quote is the larger one ---------- */
+.hero .botoes .btn{ flex:1 1 100%; min-height:56px; }
+@media (min-width:768px){ .hero .botoes .btn{ flex:0 0 auto; } .hero .botoes .btn-principal{ min-width:220px; font-size:1.125rem; } }
+
+/* ---------- PAGE: thank you ---------- */
+.obrigado .container{ max-width:760px; display:flex; flex-direction:column; gap:var(--s-3); align-items:flex-start; }
+.obrigado .lista{ gap:var(--s-2); }
+</style>
+</head>
+<body>
+<header class="cabecalho"><div class="container"><span class="logo"><img src="assets/logo-palmeiras.png" alt="Palmeiras Pool Care" width="2400" height="976"></span></div></header>
+<main><section class="obrigado"><div class="container">
+<h1>Thanks. Now check your email</h1>
+<p class="lede">I’ve sent you a short email asking for photos. Reply to it, or text them to me, and I’ll call you as soon as possible once I have them.</p>
+<h2>What to photograph</h2>
+<ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The whole equipment area, from a few steps back</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The label or model number on the unit</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The display, if it shows an error code</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The pool itself</li></ul>
+<a class="btn btn-principal" href="sms:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>Text the photos</a>
+</div></section></main>
+
+</body>
+</html>

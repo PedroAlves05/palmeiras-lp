@@ -6,7 +6,7 @@
 <title>Pool Equipment Installation &amp; Repair | Palmeiras Pool Care</title>
 <!-- Preview: remove noindex when the real page goes live -->
 <meta name="robots" content="noindex">
-<meta name="description" content="Pool heat pump, pump, filter and chlorinator installation and repair by an engineer based in Dapto. Illawarra, and Sydney and Canberra by arrangement.">
+<meta name="description" content="Pool heat pump, pump, filter and chlorinator installation and repair across the Illawarra. Based in Dapto. Sydney and Canberra by arrangement.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -75,8 +75,7 @@ section{ padding-block:var(--sec-y); }
 .menu a:hover{ text-decoration:underline; text-underline-offset:6px; }
 .cabecalho-acoes{ display:flex; gap:12px; }
 .cabecalho .btn{ min-height:46px; padding:10px 18px; }
-.cabecalho .btn-principal{ display:none; }
-@media (min-width:768px){ .logo img{ width:164px; } .cabecalho .btn-principal{ display:inline-flex; } }
+@media (min-width:768px){ .logo img{ width:164px; } }
 @media (min-width:1025px){ .menu{ display:flex; } }
 
 /* ---------- Form ---------- */
@@ -105,13 +104,20 @@ section{ padding-block:var(--sec-y); }
 .faq details[open] summary svg{ transform:rotate(180deg); }
 .faq details p{ padding-bottom:var(--s-3); max-width:66ch; }
 
-/* ---------- Footer + mobile bar ---------- */
-.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-4) 104px; font-size:.9375rem; }
-.rodape .container{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-4); }
+/* ---------- Footer with service area ---------- */
+.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-5) var(--s-3); font-size:.9375rem; }
 .rodape a{ color:#fff; }
-.barra-mobile{ position:fixed; inset:auto 0 0 0; z-index:20; display:flex; gap:10px; padding:10px 16px; background:#fff; border-top:1px solid var(--line); }
-.barra-mobile .btn{ flex:1; min-height:50px; padding:10px 8px; }
-@media (min-width:768px){ .rodape{ padding-bottom:var(--s-4); } .barra-mobile{ display:none; } }
+.rodape :focus-visible{ outline-color:var(--mint); }
+.rodape h2{ color:#fff; font-size:1.5rem; }
+.rodape h3{ color:#fff; font-size:1rem; margin-bottom:4px; }
+.rodape-area{ display:flex; flex-direction:column; gap:var(--s-4); }
+.rodape-texto{ display:flex; flex-direction:column; gap:12px; }
+.regioes{ display:flex; flex-wrap:wrap; gap:20px var(--s-4); margin-top:12px; }
+.regiao{ flex:1 1 100%; }
+.mapa{ height:200px; border-radius:12px; overflow:hidden; background:#c9e2df; }
+.mapa iframe{ display:block; width:100%; height:100%; border:0; }
+.rodape-base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-1) var(--s-4); margin-top:var(--s-4); padding-top:var(--s-3); border-top:1px solid rgba(255,255,255,.18); }
+@media (min-width:768px){ .rodape{ padding-top:var(--s-6); } .regiao{ flex:1 1 calc(50% - 16px); } .rodape-area{ flex-direction:row; gap:var(--s-5); } .rodape-texto{ flex:1; } .mapa{ flex:0 0 40%; height:auto; min-height:260px; } }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
 
 /* ---------- Placeholders (remove once real content is in) ---------- */
@@ -135,20 +141,12 @@ section{ padding-block:var(--sec-y); }
 @media (min-width:768px){ .fatos ul{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:var(--s-1) var(--s-6); } }
 
 /* ---------- Google reviews ---------- */
-.avaliacoes{ display:flex; flex-direction:column; gap:var(--s-3); }
-.avaliacao{ flex:1 1 0; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
+/* mobile: swipe carousel, the next card shows at the edge */
+.avaliacoes{ display:flex; gap:var(--s-2); overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc(var(--pad-x) * -1); padding:4px var(--pad-x) var(--s-2); scroll-padding-inline:var(--pad-x); }
+.avaliacao{ flex:0 0 86%; scroll-snap-align:start; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
 .avaliacao .estrelas + p{ flex:1; }
-@media (min-width:768px){ .avaliacoes{ flex-direction:row; } }
+@media (min-width:768px){ .avaliacoes{ gap:var(--s-3); overflow:visible; margin-inline:0; padding:0; } .avaliacao{ flex:1 1 0; } }
 
-/* ---------- Service area (centred) ---------- */
-.area .container{ display:flex; flex-direction:column; align-items:center; gap:var(--s-5); }
-.area .secao-titulo{ align-items:center; text-align:center; margin-bottom:0; }
-.mapa{ width:100%; max-width:960px; height:360px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#c9e2df; }
-.mapa iframe{ display:block; width:100%; height:100%; border:0; }
-.regioes{ width:100%; max-width:960px; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-4); text-align:center; }
-.regiao{ flex:1 1 100%; }
-.regiao h3{ font-size:1.125rem; margin-bottom:4px; }
-@media (min-width:768px){ .mapa{ height:460px; } .regiao{ flex:1 1 calc(50% - 16px); } }
 
 /* ---------- Final form ---------- */
 .pedido-linha{ display:flex; flex-direction:column; gap:var(--s-5); }
@@ -168,6 +166,8 @@ section{ padding-block:var(--sec-y); }
 /* ---------- Hero buttons: quote is the larger one ---------- */
 .hero .botoes .btn{ flex:1 1 100%; min-height:56px; }
 @media (min-width:768px){ .hero .botoes .btn{ flex:0 0 auto; } .hero .botoes .btn-principal{ min-width:220px; font-size:1.125rem; } }
+.campo input[type=file]{ padding:9px 12px; font-size:.9375rem; }
+.campo input::file-selector-button{ margin-right:12px; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--foam); color:var(--petrol); font:500 .9375rem "Outfit",sans-serif; cursor:pointer; }
 
 /* ---------- PAGE: equipment ---------- */
 .diagnostico-linha{ display:flex; flex-direction:column; gap:var(--s-5); }
@@ -195,17 +195,22 @@ section{ padding-block:var(--sec-y); }
 @media (min-width:768px){ .tecnico .slot{ min-height:400px; } }
 @media (min-width:1025px){ .tecnico-linha{ flex-direction:row; align-items:center; gap:var(--s-7); } .tecnico .slot{ flex:0 0 44%; min-height:520px; } .tecnico-texto{ flex:1; } }
 
-.galeria-lista{ display:flex; flex-direction:column; gap:var(--s-2); }
-.galeria-lista .slot{ flex:1 1 0; min-height:220px; }
-@media (min-width:768px){ .galeria-lista{ flex-direction:row; } .galeria-lista .slot{ min-height:260px; } }
+/* equipment list: accordion on mobile, open cards from 768px */
+.equip-titulo{ all:unset; box-sizing:border-box; width:100%; display:flex; justify-content:space-between; align-items:center; gap:var(--s-2); cursor:pointer; }
+.equip-titulo:focus-visible{ outline:3px solid var(--green); outline-offset:3px; }
+.equip-titulo svg{ width:20px; height:20px; flex:none; transition:transform .2s; }
+.equip-titulo[aria-expanded=true] svg{ transform:rotate(180deg); }
+.equip-corpo{ flex:1; display:flex; flex-direction:column; gap:var(--s-2); }
+@media (max-width:767px){ .equip-lista{ gap:12px; } .equip .slot{ display:none; } .equip-texto{ padding:0 20px; gap:0; } .equip-titulo{ min-height:60px; } .equip-corpo{ padding-bottom:var(--s-2); } .equip h3:has([aria-expanded=false]) + .equip-corpo{ display:none; } }
+@media (min-width:768px){ .equip-titulo{ cursor:default; pointer-events:none; } .equip-titulo svg{ display:none; } }
 </style>
 </head>
 <body>
 <header class="cabecalho">
   <div class="container">
     <a class="logo" href="#top"><img src="assets/logo-palmeiras.png" alt="Palmeiras Pool Care" width="2400" height="976"></a>
-    <nav class="menu" aria-label="On this page"><a href="#diagnosis">What’s wrong?</a><a href="#equipment">Equipment</a><a href="#engineer">Why Gui</a><a href="#area">Service area</a></nav>
-    <div class="cabecalho-acoes"><a class="btn btn-contorno botao-ligar" href="tel:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a><a class="btn btn-principal" href="#quote">Get a quote</a></div>
+    <nav class="menu" aria-label="On this page"><a href="#diagnosis">What’s wrong?</a><a href="#equipment">Equipment</a><a href="#gui">Meet Gui</a><a href="#area">Service area</a></nav>
+    <div class="cabecalho-acoes"><a class="btn btn-principal" href="#quote">Get a quote</a></div>
   </div>
 </header>
 <main id="top">
@@ -214,7 +219,7 @@ section{ padding-block:var(--sec-y); }
 <section class="hero espuma">
   <div class="container"><div class="hero-linha">
     <div class="hero-texto">
-      <h1>Pool equipment installation &amp; repair, by an engineer you can trust</h1>
+      <h1>Pool equipment installation &amp; repair across the Illawarra</h1>
       <p class="lede">Heaters, pumps, filters and chlorinators, fixed or replaced at a fair price. You get it in writing before any work starts.</p>
       <div class="botoes"><a class="btn btn-principal" href="#quote">Get a quote</a><a class="btn btn-contorno botao-ligar" href="tel:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call 0494 875 357</a></div>
       <p class="nota">Based in Dapto. Working across the Illawarra, and up to Sydney and Canberra by arrangement.</p>
@@ -223,17 +228,18 @@ section{ padding-block:var(--sec-y); }
   </div></div>
 </section>
 
+<!-- 2. FACTS -->
 <!-- FACTS STRIP -->
-<section class="fatos" aria-label="Experience"><div class="container"><ul><li><strong>20+ years</strong> of technical experience</li><li><strong>Engineer</strong> with a construction background</li><li><strong>Around pool builds</strong> since 2014</li></ul></div></section>
+<section class="fatos" aria-label="Experience"><div class="container"><ul><li><strong>20+ years</strong> of technical experience</li><li><strong>Engineering</strong> and construction background</li><li><strong>Around pool builds</strong> since 2014</li></ul></div></section>
 
-<!-- 2. DIAGNOSIS -->
+<!-- 3. DIAGNOSIS -->
 <section class="diagnostico escuro" id="diagnosis">
   <div class="container"><div class="diagnostico-linha">
     <div class="diagnostico-texto">
       <h2>Not sure what’s wrong? Send a photo</h2>
-      <p class="lede">You don’t need to know the part or the model. Text me a photo of the equipment and tell me what it’s doing.</p>
-      <p>Prefer the form? Send it first, and I’ll email you to ask for the photos I need. Then I’ll call you to talk it through.</p>
-      <div class="botoes"><a class="btn btn-principal" href="sms:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>Text a photo</a><a class="btn btn-contorno" href="#quote" data-servico="Not sure yet">Get a quote</a></div>
+      <p class="lede">You don’t need to know the part or the model. Send me a photo of the equipment and tell me what it’s doing.</p>
+      <p>You can add it to the form. No photo handy? Send the form anyway, and I’ll email you to ask for what I need. Then I’ll call you to talk it through.</p>
+      <a class="btn btn-principal" href="#quote" data-servico="Not sure yet">Get a quote</a>
     </div>
     <ul class="sintomas">
       <li><h3>Heater won’t start or won’t heat</h3><p>Send a photo of the display, with the error code if there is one.</p></li>
@@ -244,7 +250,7 @@ section{ padding-block:var(--sec-y); }
   </div></div>
 </section>
 
-<!-- 3. SERVICES BY EQUIPMENT -->
+<!-- 4. EQUIPMENT: cards on tablet and desktop, accordion on mobile -->
 <section class="equipamentos" id="equipment">
   <div class="container">
     <header class="secao-titulo"><h2>Installed, repaired or replaced</h2><p class="lede">If yours is worth keeping, I’ll repair it. If it isn’t, I’ll show you why.</p></header>
@@ -258,21 +264,21 @@ section{ padding-block:var(--sec-y); }
       </div>
     </article>
     <div class="equip-lista">
-      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pool pump</span></div><div class="equip-texto"><h3>Pumps</h3><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Pump repair</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Pump replacement</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Variable speed upgrades</li></ul><a class="equip-link" href="#quote" data-servico="Pump">Ask about pumps</a></div></article>
-      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pool filter</span></div><div class="equip-texto"><h3>Filters</h3><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Filter repair and cleaning</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Sand, glass and cartridge</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Media and valve changes</li></ul><a class="equip-link" href="#quote" data-servico="Filter">Ask about filters</a></div></article>
-      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: chlorinator and salt cell</span></div><div class="equip-texto"><h3>Chlorinators</h3><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Salt chlorinator repair</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Salt cell replacement</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Automatic dosers</li></ul><a class="equip-link" href="#quote" data-servico="Chlorinator or salt cell">Ask about chlorinators</a></div></article>
-      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pool lights on at dusk</span></div><div class="equip-texto"><h3>Lights</h3><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Light replacement</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>LED upgrades</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Checked against your fittings</li></ul><a class="equip-link" href="#quote" data-servico="Lights">Ask about lights</a></div></article>
+      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pool pump</span></div><div class="equip-texto"><h3><button type="button" class="equip-titulo" aria-expanded="false" aria-controls="equip-1">Pumps<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="equip-corpo" id="equip-1"><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Pump repair</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Pump replacement</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Variable speed upgrades</li></ul><a class="equip-link" href="#quote" data-servico="Pump">Ask about pumps</a></div></div></article>
+      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pool filter</span></div><div class="equip-texto"><h3><button type="button" class="equip-titulo" aria-expanded="false" aria-controls="equip-2">Filters<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="equip-corpo" id="equip-2"><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Filter repair and cleaning</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Sand, glass and cartridge</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Media and valve changes</li></ul><a class="equip-link" href="#quote" data-servico="Filter">Ask about filters</a></div></div></article>
+      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: chlorinator and salt cell</span></div><div class="equip-texto"><h3><button type="button" class="equip-titulo" aria-expanded="false" aria-controls="equip-3">Chlorinators<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="equip-corpo" id="equip-3"><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Salt chlorinator repair</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Salt cell replacement</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Automatic dosers</li></ul><a class="equip-link" href="#quote" data-servico="Chlorinator or salt cell">Ask about chlorinators</a></div></div></article>
+      <article class="equip"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pool lights on at dusk</span></div><div class="equip-texto"><h3><button type="button" class="equip-titulo" aria-expanded="false" aria-controls="equip-4">Lights<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3><div class="equip-corpo" id="equip-4"><ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Light replacement</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>LED upgrades</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Checked against your fittings</li></ul><a class="equip-link" href="#quote" data-servico="Lights">Ask about lights</a></div></div></article>
     </div>
   </div>
 </section>
 
-<!-- 4. TECHNICAL DIFFERENCE -->
-<section class="tecnico espuma" id="engineer">
+<!-- 5. MEET GUI -->
+<section class="tecnico espuma" id="gui">
   <div class="container"><div class="tecnico-linha">
     <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: Gui working on a pump or heat pump. Hands on the equipment, face visible, vertical.</span></div>
     <div class="tecnico-texto">
-      <h2>An engineer’s method, with a builder’s eye</h2>
-      <p class="lede">I’m Guilherme, or Gui. I’m an engineer with 20+ years of technical experience, and I’ve been around pool building since 2014.</p>
+      <h2>An engineering background, with a builder’s eye</h2>
+      <p class="lede">I’m Guilherme, or Gui. I have a background in engineering and 20+ years of technical experience, and I’ve been around pool building since 2014.</p>
       <ul class="lista">
         <li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg><span><strong>Sized first, quoted second.</strong> Too small and it struggles. Too big and you overpay.</span></li>
         <li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg><span><strong>The whole system, not one part.</strong> Pump, filter, heater and plumbing all affect each other, so I check them together.</span></li>
@@ -283,12 +289,12 @@ section{ padding-block:var(--sec-y); }
   </div></div>
 </section>
 
-<!-- 4b. PROOF -->
+<!-- 6. REVIEWS -->
 <section class="reviews" id="reviews">
   <div class="container">
     <header class="secao-titulo"><h2>What clients say on Google</h2></header>
     <!-- Google reviews, word for word (Dec 2026) -->
-    <div class="avaliacoes">
+    <div class="avaliacoes" role="region" aria-label="Google reviews" tabindex="0">
       <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>My pool care was exceptional! Such a great service and very fast communication! Did a fantastic job emptying and cleaning my pool plus installing a new pump and repairs! A1! Highly recommended thank you!</p><p class="nota"><strong>Annelese Eberwein</strong>, Google review</p></article>
       <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>Excellent service communication and quality product. The whole experience was hassle free and I would highly recommend Palmeiras Pool Care.</p><p class="nota"><strong>Chris Latham</strong>, Google review</p></article>
       <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>I highly recommend Palmeiras. They are very professional, and we are very happy with their services.</p><p class="nota"><strong>Natalia Domingues</strong>, Google review</p></article>
@@ -296,20 +302,8 @@ section{ padding-block:var(--sec-y); }
   </div>
 </section>
 
-<!-- 5. GALLERY (optional: remove if there is no material) -->
-<section class="galeria espuma">
-  <div class="container">
-    <header class="secao-titulo"><h2>Recent installations</h2></header>
-    <div class="galeria-lista">
-      <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: heat pump job, with suburb in the caption</span></div>
-      <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: pump and filter job, with suburb in the caption</span></div>
-      <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: chlorinator job, with suburb in the caption</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="faq">
+<!-- 7. FAQ -->
+<section class="faq espuma" id="faq">
   <div class="container">
     <header class="secao-titulo"><h2>Common questions</h2></header>
     <details open><summary>Should I repair or replace my pump?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>It depends on the fault and the age of the pump. I diagnose it first and only recommend a new one when a repair isn’t worth the money.</p></details>
@@ -322,26 +316,13 @@ section{ padding-block:var(--sec-y); }
   </div>
 </section>
 
-<!-- 6. SERVICE AREA -->
-<section class="area espuma" id="area">
-  <div class="container">
-    <header class="secao-titulo"><h2>Across the Illawarra, and further for equipment</h2><p class="lede">I’m based in Dapto. For equipment work I also travel to Sydney and Canberra.</p></header>
-    <!-- Google Maps widget -->
-    <div class="mapa"><iframe title="Map of the Illawarra, from Thirroul to Kiama" src="https://www.google.com/maps?ll=-34.495,150.87&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <div class="regioes">
-      <div class="regiao"><h3>Illawarra</h3><p>Everywhere from Thirroul to Kiama, including Wollongong, Dapto, Albion Park and Shellharbour</p></div>
-      <div class="regiao"><h3>Sydney and Canberra</h3><p>By arrangement, mainly for heaters and larger installations. Any travel cost is in your quote before you decide.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6b. FORM. No photo field: the automatic email asks for photos -->
+<!-- 8. FORM -->
 <section class="pedido escuro">
   <div class="container"><div class="pedido-linha">
     <div class="pedido-texto">
       <h2>Tell me what you need</h2>
       <p class="lede">I’ll reply as soon as possible. Here’s what happens next.</p>
-      <ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>You send the form</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>I email you to ask for photos of the equipment</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>I call you to talk through the options and price</li></ul>
+      <ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>You send the form, with photos if you have them</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>If I need more photos, I email you</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>I call you to talk through the options and price</li></ul>
       <a class="btn btn-contorno botao-ligar" href="tel:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call 0494 875 357</a>
     </div>
     <form class="form-orcamento" id="quote" action="obrigado-equipamentos.html">
@@ -353,15 +334,31 @@ section{ padding-block:var(--sec-y); }
         <div class="campo"><label for="s2">Suburb</label><input id="s2" name="suburb" type="text" autocomplete="address-level2" required></div>
       </div>
       <div class="campo"><label for="v2">Equipment</label><select id="v2" name="service" required data-alvo><option value="">Choose one</option><option>Heater or heat pump</option><option>Pump</option><option>Filter</option><option>Chlorinator or salt cell</option><option>Lights</option><option>Not sure yet</option></select></div>
+      <div class="campo"><label for="f2">Photos of the equipment <span>(optional)</span></label><input id="f2" name="photos" type="file" accept="image/*" multiple></div>
       <div class="campo"><label for="m2">What’s it doing, or what would you like installed? <span>(optional)</span></label><textarea id="m2" name="message"></textarea></div>
       <button class="btn btn-principal" type="submit">Get a quote</button>
     </form>
   </div></div>
 </section>
 </main>
-<footer class="rodape"><div class="container"><p>Palmeiras Pool Care, Dapto NSW</p><p><a href="tel:0494875357">0494 875 357</a></p><p>© 2026 Palmeiras Pool Care</p></div></footer>
-<!-- MOBILE BAR: visible up to 767px -->
-<div class="barra-mobile"><a class="btn btn-contorno botao-ligar" href="tel:0494875357">Call</a><a class="btn btn-principal" href="#quote">Get a quote</a></div>
+<!-- FOOTER with service area -->
+<footer class="rodape" id="area">
+  <div class="container">
+    <div class="rodape-area">
+      <div class="rodape-texto">
+        <h2>Across the Illawarra, and further for equipment</h2>
+        <p>I’m based in Dapto. For equipment work I also travel to Sydney and Canberra.</p>
+        <div class="regioes">
+        <div class="regiao"><h3>Illawarra</h3><p>Everywhere from Thirroul to Kiama, including Wollongong, Dapto, Albion Park and Shellharbour</p></div>
+        <div class="regiao"><h3>Sydney and Canberra</h3><p>By arrangement, mainly for heaters and larger installations. Any travel cost is in your quote before you decide.</p></div>
+        </div>
+      </div>
+      <!-- Google Maps widget -->
+    <div class="mapa"><iframe title="Map of the Illawarra, from Thirroul to Kiama" src="https://www.google.com/maps?ll=-34.495,150.87&amp;z=9&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="rodape-base"><p>Palmeiras Pool Care, Dapto NSW</p><p><a href="tel:0494875357">0494 875 357</a></p><p>© 2026 Palmeiras Pool Care</p></div>
+  </div>
+</footer>
 
 <script>
 /* Demo only: go to the thank-you page. The real form uses its own redirect setting. */
@@ -372,6 +369,13 @@ document.querySelectorAll('form').forEach(function(f){
 document.querySelectorAll('[data-servico]').forEach(function(a){
   a.addEventListener('click',function(){ document.querySelector('[data-alvo]').value=a.dataset.servico; });
 });
+/* Equipment accordion (mobile). From 768px the cards are always open. */
+var wide=matchMedia('(min-width:768px)'), titles=document.querySelectorAll('.equip-titulo');
+titles.forEach(function(t){
+  t.addEventListener('click',function(){ if(!wide.matches) t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true'); });
+});
+function sync(){ titles.forEach(function(t){ t.setAttribute('aria-expanded',wide.matches); t.tabIndex=wide.matches?-1:0; }); }
+wide.addEventListener('change',sync); sync();
 /* Call buttons show only during call hours (Sydney time).
    null = always visible. Example: { from:8, to:17, days:['Mon','Tue','Wed','Thu','Fri'] } */
 var CALL_HOURS=null;

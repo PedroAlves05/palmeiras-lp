@@ -74,8 +74,7 @@ section{ padding-block:var(--sec-y); }
 .menu a:hover{ text-decoration:underline; text-underline-offset:6px; }
 .cabecalho-acoes{ display:flex; gap:12px; }
 .cabecalho .btn{ min-height:46px; padding:10px 18px; }
-.cabecalho .btn-principal{ display:none; }
-@media (min-width:768px){ .logo img{ width:164px; } .cabecalho .btn-principal{ display:inline-flex; } }
+@media (min-width:768px){ .logo img{ width:164px; } }
 @media (min-width:1025px){ .menu{ display:flex; } }
 
 /* ---------- Form ---------- */
@@ -104,13 +103,20 @@ section{ padding-block:var(--sec-y); }
 .faq details[open] summary svg{ transform:rotate(180deg); }
 .faq details p{ padding-bottom:var(--s-3); max-width:66ch; }
 
-/* ---------- Footer + mobile bar ---------- */
-.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-4) 104px; font-size:.9375rem; }
-.rodape .container{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-4); }
+/* ---------- Footer with service area ---------- */
+.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-5) var(--s-3); font-size:.9375rem; }
 .rodape a{ color:#fff; }
-.barra-mobile{ position:fixed; inset:auto 0 0 0; z-index:20; display:flex; gap:10px; padding:10px 16px; background:#fff; border-top:1px solid var(--line); }
-.barra-mobile .btn{ flex:1; min-height:50px; padding:10px 8px; }
-@media (min-width:768px){ .rodape{ padding-bottom:var(--s-4); } .barra-mobile{ display:none; } }
+.rodape :focus-visible{ outline-color:var(--mint); }
+.rodape h2{ color:#fff; font-size:1.5rem; }
+.rodape h3{ color:#fff; font-size:1rem; margin-bottom:4px; }
+.rodape-area{ display:flex; flex-direction:column; gap:var(--s-4); }
+.rodape-texto{ display:flex; flex-direction:column; gap:12px; }
+.regioes{ display:flex; flex-wrap:wrap; gap:20px var(--s-4); margin-top:12px; }
+.regiao{ flex:1 1 100%; }
+.mapa{ height:200px; border-radius:12px; overflow:hidden; background:#c9e2df; }
+.mapa iframe{ display:block; width:100%; height:100%; border:0; }
+.rodape-base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-1) var(--s-4); margin-top:var(--s-4); padding-top:var(--s-3); border-top:1px solid rgba(255,255,255,.18); }
+@media (min-width:768px){ .rodape{ padding-top:var(--s-6); } .regiao{ flex:1 1 calc(50% - 16px); } .rodape-area{ flex-direction:row; gap:var(--s-5); } .rodape-texto{ flex:1; } .mapa{ flex:0 0 40%; height:auto; min-height:260px; } }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
 
 /* ---------- Placeholders (remove once real content is in) ---------- */
@@ -134,20 +140,12 @@ section{ padding-block:var(--sec-y); }
 @media (min-width:768px){ .fatos ul{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:var(--s-1) var(--s-6); } }
 
 /* ---------- Google reviews ---------- */
-.avaliacoes{ display:flex; flex-direction:column; gap:var(--s-3); }
-.avaliacao{ flex:1 1 0; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
+/* mobile: swipe carousel, the next card shows at the edge */
+.avaliacoes{ display:flex; gap:var(--s-2); overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc(var(--pad-x) * -1); padding:4px var(--pad-x) var(--s-2); scroll-padding-inline:var(--pad-x); }
+.avaliacao{ flex:0 0 86%; scroll-snap-align:start; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
 .avaliacao .estrelas + p{ flex:1; }
-@media (min-width:768px){ .avaliacoes{ flex-direction:row; } }
+@media (min-width:768px){ .avaliacoes{ gap:var(--s-3); overflow:visible; margin-inline:0; padding:0; } .avaliacao{ flex:1 1 0; } }
 
-/* ---------- Service area (centred) ---------- */
-.area .container{ display:flex; flex-direction:column; align-items:center; gap:var(--s-5); }
-.area .secao-titulo{ align-items:center; text-align:center; margin-bottom:0; }
-.mapa{ width:100%; max-width:960px; height:360px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#c9e2df; }
-.mapa iframe{ display:block; width:100%; height:100%; border:0; }
-.regioes{ width:100%; max-width:960px; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-4); text-align:center; }
-.regiao{ flex:1 1 100%; }
-.regiao h3{ font-size:1.125rem; margin-bottom:4px; }
-@media (min-width:768px){ .mapa{ height:460px; } .regiao{ flex:1 1 calc(50% - 16px); } }
 
 /* ---------- Final form ---------- */
 .pedido-linha{ display:flex; flex-direction:column; gap:var(--s-5); }
@@ -167,6 +165,8 @@ section{ padding-block:var(--sec-y); }
 /* ---------- Hero buttons: quote is the larger one ---------- */
 .hero .botoes .btn{ flex:1 1 100%; min-height:56px; }
 @media (min-width:768px){ .hero .botoes .btn{ flex:0 0 auto; } .hero .botoes .btn-principal{ min-width:220px; font-size:1.125rem; } }
+.campo input[type=file]{ padding:9px 12px; font-size:.9375rem; }
+.campo input::file-selector-button{ margin-right:12px; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--foam); color:var(--petrol); font:500 .9375rem "Outfit",sans-serif; cursor:pointer; }
 
 /* ---------- PAGE: thank you ---------- */
 .obrigado .container{ max-width:760px; display:flex; flex-direction:column; gap:var(--s-3); align-items:flex-start; }
@@ -176,11 +176,11 @@ section{ padding-block:var(--sec-y); }
 <body>
 <header class="cabecalho"><div class="container"><span class="logo"><img src="assets/logo-palmeiras.png" alt="Palmeiras Pool Care" width="2400" height="976"></span></div></header>
 <main><section class="obrigado"><div class="container">
-<h1>Thanks. Now check your email</h1>
-<p class="lede">I’ve sent you a short email asking for photos. Reply to it, or text them to me, and I’ll call you as soon as possible once I have them.</p>
+<h1>Thanks, I’ve got your request</h1>
+<p class="lede">I’ve sent you a short email. Reply to it with any of these photos you haven’t sent yet, and I’ll call you as soon as possible.</p>
 <h2>What to photograph</h2>
 <ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The whole equipment area, from a few steps back</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The label or model number on the unit</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The display, if it shows an error code</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>The pool itself</li></ul>
-<a class="btn btn-principal" href="sms:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>Text the photos</a>
+<a class="btn btn-principal" href="tel:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call 0494 875 357</a>
 </div></section></main>
 
 </body>

@@ -75,8 +75,7 @@ section{ padding-block:var(--sec-y); }
 .menu a:hover{ text-decoration:underline; text-underline-offset:6px; }
 .cabecalho-acoes{ display:flex; gap:12px; }
 .cabecalho .btn{ min-height:46px; padding:10px 18px; }
-.cabecalho .btn-principal{ display:none; }
-@media (min-width:768px){ .logo img{ width:164px; } .cabecalho .btn-principal{ display:inline-flex; } }
+@media (min-width:768px){ .logo img{ width:164px; } }
 @media (min-width:1025px){ .menu{ display:flex; } }
 
 /* ---------- Form ---------- */
@@ -105,13 +104,20 @@ section{ padding-block:var(--sec-y); }
 .faq details[open] summary svg{ transform:rotate(180deg); }
 .faq details p{ padding-bottom:var(--s-3); max-width:66ch; }
 
-/* ---------- Footer + mobile bar ---------- */
-.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-4) 104px; font-size:.9375rem; }
-.rodape .container{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-4); }
+/* ---------- Footer with service area ---------- */
+.rodape{ background:var(--petrol-dp); color:#b9d3d4; padding-block:var(--s-5) var(--s-3); font-size:.9375rem; }
 .rodape a{ color:#fff; }
-.barra-mobile{ position:fixed; inset:auto 0 0 0; z-index:20; display:flex; gap:10px; padding:10px 16px; background:#fff; border-top:1px solid var(--line); }
-.barra-mobile .btn{ flex:1; min-height:50px; padding:10px 8px; }
-@media (min-width:768px){ .rodape{ padding-bottom:var(--s-4); } .barra-mobile{ display:none; } }
+.rodape :focus-visible{ outline-color:var(--mint); }
+.rodape h2{ color:#fff; font-size:1.5rem; }
+.rodape h3{ color:#fff; font-size:1rem; margin-bottom:4px; }
+.rodape-area{ display:flex; flex-direction:column; gap:var(--s-4); }
+.rodape-texto{ display:flex; flex-direction:column; gap:12px; }
+.regioes{ display:flex; flex-wrap:wrap; gap:20px var(--s-4); margin-top:12px; }
+.regiao{ flex:1 1 100%; }
+.mapa{ height:200px; border-radius:12px; overflow:hidden; background:#c9e2df; }
+.mapa iframe{ display:block; width:100%; height:100%; border:0; }
+.rodape-base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-1) var(--s-4); margin-top:var(--s-4); padding-top:var(--s-3); border-top:1px solid rgba(255,255,255,.18); }
+@media (min-width:768px){ .rodape{ padding-top:var(--s-6); } .regiao{ flex:1 1 calc(50% - 16px); } .rodape-area{ flex-direction:row; gap:var(--s-5); } .rodape-texto{ flex:1; } .mapa{ flex:0 0 40%; height:auto; min-height:260px; } }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ transition:none !important; } }
 
 /* ---------- Placeholders (remove once real content is in) ---------- */
@@ -135,20 +141,12 @@ section{ padding-block:var(--sec-y); }
 @media (min-width:768px){ .fatos ul{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:var(--s-1) var(--s-6); } }
 
 /* ---------- Google reviews ---------- */
-.avaliacoes{ display:flex; flex-direction:column; gap:var(--s-3); }
-.avaliacao{ flex:1 1 0; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
+/* mobile: swipe carousel, the next card shows at the edge */
+.avaliacoes{ display:flex; gap:var(--s-2); overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:calc(var(--pad-x) * -1); padding:4px var(--pad-x) var(--s-2); scroll-padding-inline:var(--pad-x); }
+.avaliacao{ flex:0 0 86%; scroll-snap-align:start; display:flex; flex-direction:column; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--line); border-radius:12px; background:#fff; }
 .avaliacao .estrelas + p{ flex:1; }
-@media (min-width:768px){ .avaliacoes{ flex-direction:row; } }
+@media (min-width:768px){ .avaliacoes{ gap:var(--s-3); overflow:visible; margin-inline:0; padding:0; } .avaliacao{ flex:1 1 0; } }
 
-/* ---------- Service area (centred) ---------- */
-.area .container{ display:flex; flex-direction:column; align-items:center; gap:var(--s-5); }
-.area .secao-titulo{ align-items:center; text-align:center; margin-bottom:0; }
-.mapa{ width:100%; max-width:960px; height:360px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#c9e2df; }
-.mapa iframe{ display:block; width:100%; height:100%; border:0; }
-.regioes{ width:100%; max-width:960px; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-4); text-align:center; }
-.regiao{ flex:1 1 100%; }
-.regiao h3{ font-size:1.125rem; margin-bottom:4px; }
-@media (min-width:768px){ .mapa{ height:460px; } .regiao{ flex:1 1 calc(50% - 16px); } }
 
 /* ---------- Final form ---------- */
 .pedido-linha{ display:flex; flex-direction:column; gap:var(--s-5); }
@@ -168,6 +166,8 @@ section{ padding-block:var(--sec-y); }
 /* ---------- Hero buttons: quote is the larger one ---------- */
 .hero .botoes .btn{ flex:1 1 100%; min-height:56px; }
 @media (min-width:768px){ .hero .botoes .btn{ flex:0 0 auto; } .hero .botoes .btn-principal{ min-width:220px; font-size:1.125rem; } }
+.campo input[type=file]{ padding:9px 12px; font-size:.9375rem; }
+.campo input::file-selector-button{ margin-right:12px; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--foam); color:var(--petrol); font:500 .9375rem "Outfit",sans-serif; cursor:pointer; }
 
 /* ---------- PAGE: cleaning & maintenance ---------- */
 .pacotes-lista{ display:flex; flex-direction:column; gap:var(--s-3); }
@@ -194,14 +194,17 @@ section{ padding-block:var(--sec-y); }
 .gui-texto{ display:flex; flex-direction:column; gap:var(--s-3); }
 @media (min-width:768px){ .gui .slot{ min-height:400px; } }
 @media (min-width:1025px){ .gui-linha{ flex-direction:row; align-items:center; gap:var(--s-7); } .gui .slot{ flex:0 0 52%; } .gui-texto{ flex:1; } }
+
+/* packages: tighter cards on mobile */
+@media (max-width:767px){ .pacotes-lista{ gap:var(--s-2); } .pacote{ gap:12px; padding:20px; } .pacote .lista{ gap:6px; } .preco strong{ font-size:2rem; } }
 </style>
 </head>
 <body>
 <header class="cabecalho">
   <div class="container">
     <a class="logo" href="#top"><img src="assets/logo-palmeiras.png" alt="Palmeiras Pool Care" width="2400" height="976"></a>
-    <nav class="menu" aria-label="On this page"><a href="#packages">Packages</a><a href="#green">Green pools</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#gui">Meet Gui</a></nav>
-    <div class="cabecalho-acoes"><a class="btn btn-contorno botao-ligar" href="tel:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a><a class="btn btn-principal" href="#quote">Get a quote</a></div>
+    <nav class="menu" aria-label="On this page"><a href="#green">Green pools</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#gui">Meet Gui</a><a href="#area">Service area</a></nav>
+    <div class="cabecalho-acoes"><a class="btn btn-principal" href="#quote">Get a quote</a></div>
   </div>
 </header>
 <main id="top">
@@ -212,7 +215,7 @@ section{ padding-block:var(--sec-y); }
     <div class="hero-linha">
       <div class="hero-texto">
         <h1>Pool cleaning &amp; maintenance across the Illawarra</h1>
-        <p class="lede">I’m Gui, an engineer based in Dapto. I look after pools from Thirroul to Kiama, on a regular plan, so yours is ready whenever you are.</p>
+        <p class="lede">Your first check is free, and you know the price before anything starts. Regular plans from $79 a visit, plus chemicals.</p>
         <div class="botoes"><a class="btn btn-principal" href="#quote">Get a quote</a><a class="btn btn-contorno botao-ligar" href="tel:0494875357"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call 0494 875 357</a></div>
       </div>
       <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Photo: Gui at a client’s pool, testing the water or brushing. Face visible, daylight, horizontal.</span></div>
@@ -220,22 +223,41 @@ section{ padding-block:var(--sec-y); }
   </div>
 </section>
 
-<!-- 2. PROOF -->
+<!-- 2. FACTS -->
 <!-- FACTS STRIP -->
-<section class="fatos espuma" aria-label="Experience"><div class="container"><ul><li><strong>20+ years</strong> of technical experience</li><li><strong>Engineer</strong> with a construction background</li><li><strong>Around pool builds</strong> since 2014</li></ul></div></section>
-<section class="reviews" id="reviews">
-  <div class="container">
-    <header class="secao-titulo"><h2>What clients say on Google</h2></header>
-    <!-- Google reviews, word for word (Dec 2026) -->
-    <div class="avaliacoes">
-      <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>My pool care was exceptional! Such a great service and very fast communication! Did a fantastic job emptying and cleaning my pool plus installing a new pump and repairs! A1! Highly recommended thank you!</p><p class="nota"><strong>Annelese Eberwein</strong>, Google review</p></article>
-      <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>Excellent service communication and quality product. The whole experience was hassle free and I would highly recommend Palmeiras Pool Care.</p><p class="nota"><strong>Chris Latham</strong>, Google review</p></article>
-      <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>I highly recommend Palmeiras. They are very professional, and we are very happy with their services.</p><p class="nota"><strong>Natalia Domingues</strong>, Google review</p></article>
+<section class="fatos" aria-label="Experience"><div class="container"><ul><li><strong>20+ years</strong> of technical experience</li><li><strong>Engineering</strong> and construction background</li><li><strong>Around pool builds</strong> since 2014</li></ul></div></section>
+
+<!-- 3. GREEN TO CLEAN -->
+<section class="verde espuma" id="green">
+  <div class="container"><div class="verde-linha">
+    <div class="verde-fotos">
+      <div class="slot antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Before: green pool, same angle as the after shot</span></div>
+      <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>After: the same pool, clear</span></div>
     </div>
+    <div class="verde-texto">
+      <h2>Pool gone green? I fix that too</h2>
+      <p class="lede">Green to Clean is a one-off recovery, from $600. I treat the algae, brush, vacuum, clean the filter and rebalance the water until it’s clear.</p>
+      <ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Green pools and algae removal</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Cloudy water that won’t clear</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Water testing and balancing</li></ul>
+      <p>Then, so it doesn’t happen again, I can come back every fortnight and keep it balanced.</p>
+      <a class="btn btn-principal" href="#quote" data-servico="Green to Clean">Get a quote</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4. HOW IT WORKS -->
+<section class="processo" id="how">
+  <div class="container">
+    <header class="secao-titulo"><h2>How it works</h2><p class="lede">I’d rather see your pool than guess, so the first visit is free*.</p></header>
+    <ol class="etapas">
+      <li class="etapa"><span class="etapa-numero">1</span><h3>You ask</h3><p>Send the form or call. Tell me your suburb and how the pool is looking.</p></li>
+      <li class="etapa"><span class="etapa-numero">2</span><h3>I visit</h3><p>I check the water and the equipment, and tell you what the pool needs.</p></li>
+      <li class="etapa"><span class="etapa-numero">3</span><h3>You get a plan</h3><p>The right package, how often I’ll come and what it costs. Then your visits start.</p></li>
+    </ol>
+    <p class="nota">*Free visits apply to cleaning and maintenance within the Illawarra service area. Outside it, a travel fee may apply, and I’ll always tell you before I come. <a href="#area">Check your suburb</a>.</p>
   </div>
 </section>
 
-<!-- 3. PACKAGES -->
+<!-- 5. PACKAGES -->
 <section class="pacotes espuma" id="packages">
   <div class="container">
     <header class="secao-titulo"><h2>Regular care, from $79 a visit</h2><p class="lede">Pick how much you want to hand over. You pay per visit, plus the chemicals your pool actually uses. After each visit I send you a report of what I tested, added and did.</p></header>
@@ -265,66 +287,34 @@ section{ padding-block:var(--sec-y); }
   </div>
 </section>
 
-<!-- 4. GREEN TO CLEAN -->
-<section class="verde escuro" id="green">
-  <div class="container"><div class="verde-linha">
-    <div class="verde-fotos">
-      <div class="slot antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>Before: green pool, same angle as the after shot</span></div>
-      <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><span>After: the same pool, clear</span></div>
-    </div>
-    <div class="verde-texto">
-      <h2>Pool gone green? I fix that too</h2>
-      <p class="lede">Green to Clean is a one-off recovery, from $600. I treat the algae, brush, vacuum, clean the filter and rebalance the water until it’s clear.</p>
-      <ul class="lista"><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Green pools and algae removal</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Cloudy water that won’t clear</li><li><svg class="gota" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 0C5 4 0 7.5 0 11.5a7 6.5 0 0 0 14 0C14 7.5 9 4 7 0z"/></svg>Water testing and balancing</li></ul>
-      <p>Then, so it doesn’t happen again, I can come back every fortnight and keep it balanced.</p>
-      <a class="btn btn-principal" href="#quote" data-servico="Green to Clean">Get a quote</a>
-    </div>
-  </div></div>
-</section>
-
-<!-- 5. HOW IT WORKS -->
-<section class="processo" id="how">
-  <div class="container">
-    <header class="secao-titulo"><h2>How it works</h2><p class="lede">I’d rather see your pool than guess, so the first visit is free*. You know the price before anything starts.</p></header>
-    <ol class="etapas">
-      <li class="etapa"><span class="etapa-numero">1</span><h3>You ask</h3><p>Send the form or call. Tell me your suburb and how the pool is looking.</p></li>
-      <li class="etapa"><span class="etapa-numero">2</span><h3>I visit</h3><p>I check the water and the equipment, and tell you what the pool needs.</p></li>
-      <li class="etapa"><span class="etapa-numero">3</span><h3>You get a plan</h3><p>The right package, how often I’ll come and what it costs. Then your visits start.</p></li>
-    </ol>
-    <p class="nota">*Free visits apply to cleaning and maintenance within the Illawarra service area. Outside it, a travel fee may apply, and I’ll always tell you before I come. <a href="#area">Check your suburb</a>.</p>
-  </div>
-</section>
-
-<!-- 6. SERVICE AREA -->
-<section class="area espuma" id="area">
-  <div class="container">
-    <header class="secao-titulo"><h2>From Thirroul to Kiama</h2><p class="lede">I’m based in Dapto and keep my rounds local.</p></header>
-    <!-- Google Maps widget -->
-    <div class="mapa"><iframe title="Map of the Illawarra, from Thirroul to Kiama" src="https://www.google.com/maps?ll=-34.495,150.87&amp;z=10&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <div class="regioes">
-      <div class="regiao"><h3>Northern suburbs</h3><p>Thirroul, Austinmer, Bulli, Corrimal, Fairy Meadow</p></div>
-      <div class="regiao"><h3>Wollongong</h3><p>Wollongong, Figtree, Unanderra, Port Kembla</p></div>
-      <div class="regiao"><h3>Dapto and Albion Park</h3><p>Dapto, Horsley, Kembla Grange, Albion Park, Albion Park Rail, Calderwood</p></div>
-      <div class="regiao"><h3>Shellharbour to Kiama</h3><p>Warilla, Shellharbour, Shell Cove, Flinders, Minnamurra, Jamberoo, Kiama</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. MEET GUI -->
+<!-- 6. MEET GUI -->
 <section class="gui" id="gui">
   <div class="container"><div class="gui-linha">
     <div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg><span>Video: Gui introducing himself, 30 to 60 seconds, horizontal, with captions. If there’s no video, use a photo.</span></div>
     <div class="gui-texto">
-      <h2>An engineer, not a summer casual</h2>
-      <p>I’m Guilherme, or Gui. Brazilian-born, and in Australia for more than 20 years. I’m an engineer with 20+ years of technical experience, and I’ve been around pool building since 2014.</p>
+      <h2>20+ years of technical experience, looking after your pool</h2>
+      <p>I’m Guilherme, or Gui. Brazilian-born, and in Australia for more than 20 years. I have a background in engineering and 20+ years of technical experience, and I’ve been around pool building since 2014.</p>
       <p>Some of the new pools I helped build weren’t pristine a few months later. A good pool still needs regular care from someone who understands how it works.</p>
       <p>I do the visit, the quote and the work myself. If something needs attention I’ll tell you, and if it doesn’t, I’ll tell you that too.</p>
     </div>
   </div></div>
 </section>
 
+<!-- 7. REVIEWS -->
+<section class="reviews espuma" id="reviews">
+  <div class="container">
+    <header class="secao-titulo"><h2>What clients say on Google</h2></header>
+    <!-- Google reviews, word for word (Dec 2026) -->
+    <div class="avaliacoes" role="region" aria-label="Google reviews" tabindex="0">
+      <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>My pool care was exceptional! Such a great service and very fast communication! Did a fantastic job emptying and cleaning my pool plus installing a new pump and repairs! A1! Highly recommended thank you!</p><p class="nota"><strong>Annelese Eberwein</strong>, Google review</p></article>
+      <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>Excellent service communication and quality product. The whole experience was hassle free and I would highly recommend Palmeiras Pool Care.</p><p class="nota"><strong>Chris Latham</strong>, Google review</p></article>
+      <article class="avaliacao"><div class="estrelas" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L10 14.900l-5.200 2.800 1-5.900L1.500 7.700l5.900-.8z"/></svg></div><p>I highly recommend Palmeiras. They are very professional, and we are very happy with their services.</p><p class="nota"><strong>Natalia Domingues</strong>, Google review</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- 8. FAQ -->
-<section class="faq espuma" id="faq">
+<section class="faq" id="faq">
   <div class="container">
     <header class="secao-titulo"><h2>Common questions</h2></header>
     <details open><summary>Are chemicals included?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. You pay the visit price plus the chemicals your pool uses. Each one is listed in your report.</p></details>
@@ -335,7 +325,7 @@ section{ padding-block:var(--sec-y); }
   </div>
 </section>
 
-<!-- 8b. FINAL FORM -->
+<!-- 9. FORM -->
 <section class="pedido escuro">
   <div class="container"><div class="pedido-linha">
     <div class="pedido-texto">
@@ -351,15 +341,33 @@ section{ padding-block:var(--sec-y); }
         <div class="campo"><label for="s2">Suburb</label><select id="s2" name="suburb" required><option value="">Choose one</option><option>Albion Park</option><option>Albion Park Rail</option><option>Austinmer</option><option>Bulli</option><option>Calderwood</option><option>Corrimal</option><option>Dapto</option><option>Fairy Meadow</option><option>Figtree</option><option>Flinders</option><option>Horsley</option><option>Jamberoo</option><option>Kembla Grange</option><option>Kiama</option><option>Minnamurra</option><option>Port Kembla</option><option>Shell Cove</option><option>Shellharbour</option><option>Thirroul</option><option>Unanderra</option><option>Warilla</option><option>Wollongong</option><option>Another suburb</option></select></div>
         <div class="campo"><label for="v2">Service</label><select id="v2" name="service" required data-alvo><option value="">Choose one</option><option>Regular cleaning</option><option>Green to Clean</option><option>Water test or check-up</option><option>Not sure yet</option></select></div>
       </div>
+      <div class="campo"><label for="f2">Photos of the pool <span>(optional)</span></label><input id="f2" name="photos" type="file" accept="image/*" multiple></div>
       <div class="campo"><label for="m2">Anything I should know about the pool? <span>(optional)</span></label><textarea id="m2" name="message"></textarea></div>
       <button class="btn btn-principal" type="submit">Get a quote</button>
     </form>
   </div></div>
 </section>
 </main>
-<footer class="rodape"><div class="container"><p>Palmeiras Pool Care, Dapto NSW</p><p><a href="tel:0494875357">0494 875 357</a></p><p>© 2026 Palmeiras Pool Care</p></div></footer>
-<!-- MOBILE BAR: visible up to 767px -->
-<div class="barra-mobile"><a class="btn btn-contorno botao-ligar" href="tel:0494875357">Call</a><a class="btn btn-principal" href="#quote">Get a quote</a></div>
+<!-- FOOTER with service area -->
+<footer class="rodape" id="area">
+  <div class="container">
+    <div class="rodape-area">
+      <div class="rodape-texto">
+        <h2>From Thirroul to Kiama</h2>
+        <p>I’m based in Dapto and keep my rounds local.</p>
+        <div class="regioes">
+        <div class="regiao"><h3>Northern suburbs</h3><p>Thirroul, Austinmer, Bulli, Corrimal, Fairy Meadow</p></div>
+        <div class="regiao"><h3>Wollongong</h3><p>Wollongong, Figtree, Unanderra, Port Kembla</p></div>
+        <div class="regiao"><h3>Dapto and Albion Park</h3><p>Dapto, Horsley, Kembla Grange, Albion Park, Albion Park Rail, Calderwood</p></div>
+        <div class="regiao"><h3>Shellharbour to Kiama</h3><p>Warilla, Shellharbour, Shell Cove, Flinders, Minnamurra, Jamberoo, Kiama</p></div>
+        </div>
+      </div>
+      <!-- Google Maps widget -->
+    <div class="mapa"><iframe title="Map of the Illawarra, from Thirroul to Kiama" src="https://www.google.com/maps?ll=-34.495,150.87&amp;z=9&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="rodape-base"><p>Palmeiras Pool Care, Dapto NSW</p><p><a href="tel:0494875357">0494 875 357</a></p><p>© 2026 Palmeiras Pool Care</p></div>
+  </div>
+</footer>
 
 <script>
 /* Demo only: go to the thank-you page. The real form uses its own redirect setting. */
@@ -370,6 +378,13 @@ document.querySelectorAll('form').forEach(function(f){
 document.querySelectorAll('[data-servico]').forEach(function(a){
   a.addEventListener('click',function(){ document.querySelector('[data-alvo]').value=a.dataset.servico; });
 });
+/* Equipment accordion (mobile). From 768px the cards are always open. */
+var wide=matchMedia('(min-width:768px)'), titles=document.querySelectorAll('.equip-titulo');
+titles.forEach(function(t){
+  t.addEventListener('click',function(){ if(!wide.matches) t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true'); });
+});
+function sync(){ titles.forEach(function(t){ t.setAttribute('aria-expanded',wide.matches); t.tabIndex=wide.matches?-1:0; }); }
+wide.addEventListener('change',sync); sync();
 /* Call buttons show only during call hours (Sydney time).
    null = always visible. Example: { from:8, to:17, days:['Mon','Tue','Wed','Thu','Fri'] } */
 var CALL_HOURS=null;

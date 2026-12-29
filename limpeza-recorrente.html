@@ -378,13 +378,6 @@ document.querySelectorAll('form').forEach(function(f){
 document.querySelectorAll('[data-servico]').forEach(function(a){
   a.addEventListener('click',function(){ document.querySelector('[data-alvo]').value=a.dataset.servico; });
 });
-/* Equipment accordion (mobile). From 768px the cards are always open. */
-var wide=matchMedia('(min-width:768px)'), titles=document.querySelectorAll('.equip-titulo');
-titles.forEach(function(t){
-  t.addEventListener('click',function(){ if(!wide.matches) t.setAttribute('aria-expanded',t.getAttribute('aria-expanded')!=='true'); });
-});
-function sync(){ titles.forEach(function(t){ t.setAttribute('aria-expanded',wide.matches); t.tabIndex=wide.matches?-1:0; }); }
-wide.addEventListener('change',sync); sync();
 /* Call buttons show only during call hours (Sydney time).
    null = always visible. Example: { from:8, to:17, days:['Mon','Tue','Wed','Thu','Fri'] } */
 var CALL_HOURS=null;
